@@ -1,4 +1,11 @@
+'use client'
+
+import { useInView } from 'react-intersection-observer'
+import { ExternalLink } from 'lucide-react'
+
 const Projects = () => {
+  const { ref, inView } = useInView({ threshold: 0.2, triggerOnce: true })
+
   const projects = [
     {
       name: 'Automated Invoicing System',
@@ -33,31 +40,52 @@ const Projects = () => {
   ]
 
   return (
-    <section id="projects" className="py-20 px-4 bg-card/20">
-      <div className="max-w-5xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold mb-12 gradient-text text-center">Projects</h2>
-        
-        <div className="grid md:grid-cols-2 gap-8">
-          {projects.map((project, index) => (
-            <div
-              key={index}
-              className="glass-effect p-6 md:p-8 rounded-2xl hover:bg-card/70 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-2xl border border-border/20"
-            >
-              <h3 className="text-lg md:text-xl font-bold text-foreground mb-3">{project.name}</h3>
-              <p className="text-muted-foreground mb-4 text-sm md:text-base leading-relaxed">{project.description}</p>
-              
-              <div className="flex flex-wrap gap-3">
-                {project.tech.map((tech, idx) => (
-                  <span
-                    key={idx}
-                    className="text-xs md:text-sm px-3 py-1 bg-secondary/20 text-secondary rounded-full font-medium"
-                  >
-                    {tech}
-                  </span>
-                ))}
+    <section
+      ref={ref}
+      id="projects"
+      className="py-32 px-6 relative overflow-hidden bg-card/20"
+    >
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl opacity-30"></div>
+      </div>
+
+      <div className="max-w-6xl mx-auto">
+        <div className={`space-y-12 ${inView ? 'animate-fade-in-up' : 'opacity-0'}`}>
+          <div className="space-y-3">
+            <h2 className="text-4xl md:text-5xl font-bold gradient-text">Featured Projects</h2>
+            <p className="text-lg text-muted-foreground">Showcasing my technical expertise and creativity</p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-6">
+            {projects.map((project, index) => (
+              <div
+                key={index}
+                className="glass-effect p-8 rounded-xl hover-lift group overflow-hidden relative"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors"></div>
+                <div className="relative">
+                  <h3 className="text-lg md:text-xl font-bold text-foreground mb-3">{project.name}</h3>
+                  <p className="text-muted-foreground mb-4 text-sm md:text-base leading-relaxed">{project.description}</p>
+                  
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {project.tech.map((tech, idx) => (
+                      <span
+                        key={idx}
+                        className="text-xs md:text-sm px-3 py-1 bg-primary/15 text-primary rounded-full font-medium"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  
+                  <button className="text-secondary hover:text-accent transition-colors flex items-center gap-1 text-sm font-medium group/btn">
+                    View Project <ExternalLink size={14} className="group-hover/btn:translate-x-1 transition-transform" />
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
