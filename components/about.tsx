@@ -23,7 +23,7 @@ const About = () => {
             <div className="relative w-64 h-64 md:w-72 md:h-72">
               <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-secondary/30 rounded-2xl blur-3xl"></div>
               <img
-                src="/software-engineer-portrait.png"
+                src="/software-engineer-portrait.jpeg"
                 alt="Nahurira Clintonie"
                 className="relative w-full h-full object-cover rounded-2xl shadow-2xl border-2 border-primary/20"
               />
